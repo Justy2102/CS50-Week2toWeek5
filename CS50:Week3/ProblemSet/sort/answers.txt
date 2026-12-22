@@ -1,0 +1,53 @@
+SORT 1
+
+- time ./sort1 reversed50000.txt
+>> real 0m6.225s
+
+- time ./sort1 random50000.txt
+>> real 0m6.792s
+
+- time ./sort1 sorted50000.txt
+>> real 0m0.951s
+
+SORT 2
+
+- time ./sort2 reversed50000.txt
+>> real 0m1.033s
+
+- time ./sort2 random50000.txt
+>> real 0m1.159s
+
+- time ./sort2 sorted50000.txt
+>> real 0m0.749s
+
+SORT3
+
+- time ./sort3 reversed50000.txt
+>> real 0m3.496s
+
+- time ./sort3 random50000.txt
+>> real 0m3.083s
+
+- time ./sort3 sorted50000.txt
+>> real 0m3.148s
+
+
+sort1 uses: Bubble Sort
+How do I know?
+It took 0.951s on sorted50000.txt but 6.225s on
+reversed50000.txt and 6.792s on random50000.txt. That big drop on
+sorted input fits bubble sort, which can stop after one pass when no
+swaps are needed.
+
+sort2 uses: Merge Sort
+How do I know?
+It was the fastest on large inputs, taking 1.033s on
+reversed50000.txt and 1.159s on random50000.txt, while the others took
+3 to 7 seconds. That fits merge sort's O(n log n) running time.
+
+sort3 uses: Selection Sort
+How do i Know?
+Its times were nearly the same on sorted (3.148s),
+random (3.083s), and reversed (3.496s) files. That fits selection sort,
+which always scans the whole remaining list no matter how the data is
+ordered.
